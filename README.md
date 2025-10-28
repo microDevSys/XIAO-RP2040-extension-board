@@ -10,7 +10,7 @@ Ce projet implémente l'interface avec :
 
 ## Matériel requis
 
-- Raspberry Pi Pico
+- Raspberry Pi Pico Module RP2040 Seeed XIAO
 - Écran OLED SSD1315
 - Module RTC PCF8563
 
@@ -37,4 +37,4 @@ Copiez le fichier `Oled_Test.uf2` sur votre Raspberry Pi Pico en mode BOOTSEL.
 
 ## License
 
-À définir
+Domain Public
