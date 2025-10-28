@@ -14,6 +14,10 @@ Ce projet implémente l'interface avec :
 - Écran OLED SSD1315
 - Module RTC PCF8563
 
+[![Module extension XIAO](Module.png)](https://wiki.seeedstudio.com/Seeeduino-XIAO-Expansion-Board/)
+
+
+
 ## Compilation
 
 1. Assurez-vous d'avoir le Pico SDK installé
