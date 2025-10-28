@@ -40,6 +40,7 @@ add_executable(Oled_Test
     Oled_Test.cpp
     ssd1315.cpp
     pcf8563.cpp
+    buzzer.cpp
 )
 
 pico_set_program_name(Oled_Test "ZJY096_RTC")
@@ -54,6 +55,7 @@ target_link_libraries(Oled_Test
     hardware_dma
     hardware_timer
     hardware_clocks
+    hardware_pwm
 )
 
 target_include_directories(Oled_Test PRIVATE ${CMAKE_CURRENT_LIST_DIR})

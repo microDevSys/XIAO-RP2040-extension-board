@@ -8,6 +8,8 @@
 #include "hardware/uart.h"
 #include "ssd1315.h"
 #include "pcf8563.h"
+#include "buzzer.h"
+#include "melodies.h"
 
 // SPI Defines
 // We are going to use SPI 0, and allocate it to the following GPIO pins
@@ -19,8 +21,6 @@
 #define PIN_MOSI 3
 
 // I2C defines
-// This example will use I2C0 on GPIO6 (SDA) and GPIO7 (SCL) running at 400KHz.
-// Pins can be changed, see the GPIO function select table in the datasheet for information on GPIO assignments
 #define I2C_PORT i2c1
 #define I2C_SDA 6
 #define I2C_SCL 7
@@ -47,6 +47,8 @@ int64_t alarm_callback(alarm_id_t id, void *user_data) {
 
 
 
+
+
 int main()
 {
     stdio_init_all();
@@ -62,6 +64,10 @@ int main()
     // Initialize OLED display
     SSD1315 oled(I2C_PORT, I2C_SDA, I2C_SCL);
     oled.init();
+    Buzzer buzzer(29);  // GPIO29
+    buzzer.init();
+    buzzer.setVolume(50);
+    buzzer.beep();
     
     // Initialize PCF8563 RTC
     PCF8563 rtc(I2C_PORT);
@@ -102,6 +108,9 @@ int main()
     char prev_time_buffer[16] = "";
     char prev_date_buffer[16] = "";
     DateTime current_time;
+    // Imperial March
+    printf("Playing Imperial March...\n");
+    buzzer.playMelody(ImperialMarch::notes, ImperialMarch::durations, ImperialMarch::length);
 
     while (true) {
         if (rtc.getDateTime(current_time)) {

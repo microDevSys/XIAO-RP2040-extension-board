@@ -1,5 +1,4 @@
-#ifndef PCF8563_H
-#define PCF8563_H
+#pragma once
 
 #include "pico/stdlib.h"
 #include "hardware/i2c.h"
@@ -53,5 +52,3 @@ private:
     bool writeRegister(uint8_t reg, uint8_t value);
     bool readRegister(uint8_t reg, uint8_t& value);
 };
-
-#endif // PCF8563_H
